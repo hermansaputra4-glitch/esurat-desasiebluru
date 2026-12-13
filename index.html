@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Surat Desa Sei Beluru — Web Murni Pelayanan Administrasi Desa</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar no-print">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="badge-pkm">Web Murni Offline-Ready • PKM</span>
+        <span id="topbar-location">Pemerintah Desa Sei Beluru • Kec. Meranti • Kab. Asahan</span>
+      </div>
+      <div class="topbar-right">
+        <span id="topbar-hours">Senin - Jumat, 08.00 - 15.30 WIB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="navbar no-print">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand" data-nav="beranda">
+        <div class="brand-emblem" aria-hidden="true">
+          <img src="img/logo-asahan.png" alt="Logo Kabupaten Asahan" style="width:34px;height:auto;display:block;" />
+        </div>
+        <div>
+          <div class="brand-title">e-Surat Desa</div>
+          <div class="brand-sub">Desa Sei Beluru</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="main-nav">
+        <button class="nav-btn active" data-view="beranda">Beranda</button>
+        <button class="nav-btn" data-view="layanan">Ajukan Surat</button>
+        <button class="nav-btn" data-view="lacak">Lacak Status</button>
+        <button class="nav-btn" data-view="verifikasi">Verifikasi QR</button>
+        <button class="nav-btn hidden" id="nav-warga-btn" data-view="warga">Surat Saya</button>
+        <button class="nav-btn hidden" id="nav-admin-btn" data-view="admin">Dashboard Desa</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="btn-open-help" title="Panduan Cara Pakai">? Panduan</button>
+        <div id="nav-auth-area">
+          <button class="btn btn-outline btn-sm" id="btn-open-login">Masuk / Login</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="no-print">
+    <!-- BERANDA -->
+    <section id="view-beranda" class="view active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <span class="dot-live"></span> Layanan Administrasi Digital Cepat &amp; Akuntabel
+            </div>
+            <h1>e-Surat Desa Sei Beluru</h1>
+            <p class="hero-subtitle">
+              Transformasi Layanan Administrasi Berbasis Sistem Informasi untuk Pelayanan Cepat dan Akuntabel di Desa Sei Beluru, Kecamatan Meranti, Kabupaten Asahan.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" data-goto="layanan">Ajukan Surat Sekarang</button>
+              <button class="btn btn-secondary btn-lg" data-goto="lacak">Lacak Permohonan</button>
+            </div>
+            <div class="hero-trust">
+              <div class="trust-item"><strong>Gratis (Rp 0)</strong><span>Tanpa pungutan liar</span></div>
+              <div class="trust-item"><strong>15–30 Menit</strong><span>Standar verifikasi SLA</span></div>
+              <div class="trust-item"><strong>TTE QR &amp; Barcode</strong><span>Anti pemalsuan dokumen</span></div>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <h3>Statistik Akuntabilitas Layanan</h3>
+                <span class="badge badge-success">Real-Time</span>
+              </div>
+              <div class="stats-mini-grid">
+                <div class="stat-mini"><span class="stat-mini-label">Total Permohonan</span><strong id="stat-total">0</strong></div>
+                <div class="stat-mini"><span class="stat-mini-label">Surat Terbit</span><strong id="stat-completed">0</strong></div>
+                <div class="stat-mini"><span class="stat-mini-label">Rata-rata Proses</span><strong id="stat-avg-min">0 mnt</strong></div>
+                <div class="stat-mini"><span class="stat-mini-label">Ketepatan SLA</span><strong id="stat-ontime">100%</strong></div>
+              </div>
+              <div class="quick-track-box">
+                <label for="hero-track-input">Cek Progres Cepat (Kode Tracking / NIK)</label>
+                <div class="input-group">
+                  <input type="text" id="hero-track-input" placeholder="Contoh: SB-20261205-A1B2" />
+                  <button class="btn btn-primary" id="hero-track-btn">Cek</button>
+                </div>
+                <small class="muted">Coba kode demo: <code>SB-20261205-A1B2</code> atau <code>SB-20261208-E5F6</code></small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section bg-white">
+        <div class="container">
+          <div class="section-header">
+            <h2>Alur Pelayanan 4 Langkah</h2>
+            <p>Setiap tahapan tercatat otomatis dengan waktu proses yang transparan dan dapat dipantau warga.</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card"><div class="step-num">1</div><h4>Ajukan Mandiri</h4><p>Pilih jenis surat, isi NIK + tanggal lahir untuk auto-isi data, lalu kirim tanpa wajib daftar akun.</p></div>
+            <div class="step-card"><div class="step-num">2</div><h4>Verifikasi Operator</h4><p>Perangkat desa memeriksa kelengkapan syarat dan validitas data kependudukan sesuai SLA.</p></div>
+            <div class="step-card"><div class="step-num">3</div><h4>TTE Kepala Desa</h4><p>Kepala Desa mengesahkan surat dan sistem menerbitkan nomor otomatis, QR TTE, dan Barcode 1D.</p></div>
+            <div class="step-card"><div class="step-num">4</div><h4>Cetak &amp; Verifikasi</h4><p>Surat A4 berlogo Kabupaten Asahan siap dicetak/simpan PDF dan dapat diverifikasi secara publik.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <h2>Layanan Administrasi Tersedia</h2>
+              <p>Pilih jenis surat sesuai kebutuhan Anda untuk langsung mengisi formulir pengajuan.</p>
+            </div>
+            <button class="btn btn-outline" data-goto="layanan">Buka Formulir Lengkap &rarr;</button>
+          </div>
+          <div class="catalog-grid" id="home-catalog-grid"></div>
+
+          <div class="announcements-wrap">
+            <div class="section-header-row"><div><h3>Pengumuman &amp; Informasi Pelayanan Desa</h3></div></div>
+            <div class="announcements-grid" id="home-announcements"></div>
+          </div>
+
+          <div class="faq-wrap">
+            <div class="section-header-row">
+              <div>
+                <h3>Pertanyaan yang Sering Ditanyakan Warga (FAQ)</h3>
+                <p>Penjelasan singkat agar masyarakat Desa Sei Beluru mudah menggunakan layanan ini.</p>
+              </div>
+            </div>
+            <div class="faq-grid">
+              <details class="faq-item" open>
+                <summary>Apakah warga wajib membuat akun untuk mengurus surat?</summary>
+                <p><strong>Tidak wajib.</strong> Warga dapat langsung klik <em>Ajukan Surat</em>, isi NIK &amp; tanggal lahir untuk auto-isi biodata, lalu kirim dan catat Kode Tracking.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Apakah ada biaya pengurusan surat di e-Surat Desa?</summary>
+                <p><strong>Gratis (Rp 0).</strong> Seluruh layanan penerbitan surat administrasi desa tidak dipungut biaya.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Apakah aplikasi web murni ini bisa berjalan tanpa internet?</summary>
+                <p><strong>Ya, 100% offline-ready.</strong> Semua data tersimpan otomatis di browser (<code>localStorage</code>) dan surat A4 berlogo Asahan, Barcode 1D, serta QR TTE dihasilkan langsung tanpa server.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Bagaimana cara mengecek keaslian surat cetak?</summary>
+                <p>Buka menu <em>Verifikasi QR</em> lalu masukkan Token Verifikasi (<code>VRF-SB-...</code>) atau Nomor Surat untuk memastikan sidik digital TTE Kepala Desa valid.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AJUKAN SURAT -->
+    <section id="view-layanan" class="view">
+      <div class="container page-pad">
+        <div class="page-head">
+          <div>
+            <h2>Pengajuan e-Surat Mandiri</h2>
+            <p>Lengkapi formulir di bawah ini. Anda akan memperoleh Kode Tracking instan setelah mengirim.</p>
+          </div>
+        </div>
+        <div class="wizard-layout">
+          <aside class="wizard-sidebar">
+            <div class="card">
+              <h4>1. Pilih Jenis Surat</h4>
+              <div class="form-group" style="margin-bottom:10px;">
+                <input type="search" id="wizard-type-search" placeholder="Cari surat (mis. usaha, KTP, SKTM)..." />
+              </div>
+              <div class="letter-type-list" id="wizard-type-list"></div>
+            </div>
+          </aside>
+
+          <div class="wizard-main">
+            <div class="card">
+              <div class="selected-type-banner" id="selected-type-banner"></div>
+              <form id="request-form">
+                <input type="hidden" id="req-letter-type-id" />
+
+                <div class="form-section">
+                  <div class="form-section-title">
+                    <span>A. Identitas Pemohon</span>
+                    <span class="badge badge-info">Auto-isi NIK Tersedia</span>
+                  </div>
+                  <div class="autofill-box">
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label for="req-nik">NIK (16 Digit) *</label>
+                        <input type="text" id="req-nik" maxlength="16" required placeholder="Contoh: 1209061504900001" />
+                      </div>
+                      <div class="form-group">
+                        <label for="req-birth-date">Tanggal Lahir (untuk auto-isi) *</label>
+                        <div class="input-group">
+                          <input type="date" id="req-birth-date" required />
+                          <button type="button" class="btn btn-primary" id="btn-autofill-nik">Cek NIK</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="demo-chips" style="margin-top:4px;margin-bottom:6px;">
+                      <span>Coba isi cepat (Demo PKM):</span>
+                      <button type="button" class="chip" data-demo-resident="1209061504900001|1990-04-15">Budi Santoso (Dusun I)</button>
+                      <button type="button" class="chip" data-demo-resident="1209066007940003|1994-07-20">Siti Rahmah (Dusun II)</button>
+                    </div>
+                    <div id="autofill-feedback" class="autofill-msg">Tip: Masukkan NIK &amp; Tanggal Lahir lalu klik <strong>Cek NIK</strong> agar data KTP terisi otomatis.</div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group"><label for="req-name">Nama Lengkap *</label><input type="text" id="req-name" required /></div>
+                    <div class="form-group"><label for="req-kk">Nomor Kartu Keluarga (KK)</label><input type="text" id="req-kk" maxlength="16" /></div>
+                  </div>
+                  <div class="form-row-3">
+                    <div class="form-group"><label for="req-birth-place">Tempat Lahir *</label><input type="text" id="req-birth-place" required /></div>
+                    <div class="form-group"><label for="req-gender">Jenis Kelamin *</label>
+                      <select id="req-gender"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select>
+                    </div>
+                    <div class="form-group"><label for="req-religion">Agama *</label>
+                      <select id="req-religion"><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select>
+                    </div>
+                  </div>
+                  <div class="form-row-3">
+                    <div class="form-group"><label for="req-marital">Status Perkawinan *</label>
+                      <select id="req-marital"><option>Belum Kawin</option><option>Kawin</option><option>Cerai Hidup</option><option>Cerai Mati</option></select>
+                    </div>
+                    <div class="form-group"><label for="req-occupation">Pekerjaan *</label><input type="text" id="req-occupation" required /></div>
+                    <div class="form-group"><label for="req-phone">No. HP / WhatsApp *</label><input type="tel" id="req-phone" required /></div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group"><label for="req-dusun">Wilayah Dusun *</label>
+                      <select id="req-dusun"><option>Dusun I</option><option>Dusun II</option><option>Dusun III</option><option>Dusun IV</option><option>Dusun V</option></select>
+                    </div>
+                    <div class="form-group"><label for="req-address">Alamat Lengkap *</label><input type="text" id="req-address" required /></div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="form-section-title"><span>B. Data Keterangan Surat</span></div>
+                  <div id="dynamic-letter-fields"></div>
+                  <div class="form-row-2">
+                    <div class="form-group"><label for="req-purpose">Keperluan Penggunaan Surat *</label><input type="text" id="req-purpose" required placeholder="Contoh: Pengajuan KUR BRI / Beasiswa" /></div>
+                    <div class="form-group"><label for="req-priority">Tingkat Kebutuhan</label>
+                      <select id="req-priority"><option value="normal">Normal (sesuai SLA)</option><option value="segera">Segera / Mendesak</option></select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="form-section-title"><span>C. Persyaratan &amp; Lampiran (Opsional)</span></div>
+                  <div class="requirements-box" id="req-requirements-list"></div>
+                  <div class="form-group">
+                    <label for="req-attachments">Pilih Foto/Scan Berkas (opsional, tercatat pada rincian berkas)</label>
+                    <input type="file" id="req-attachments" multiple accept=".jpg,.jpeg,.png,.pdf" />
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-lg">Kirim Permohonan e-Surat</button>
+                </div>
+              </form>
+              <div id="submission-receipt" class="receipt-box hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LACAK STATUS -->
+    <section id="view-lacak" class="view">
+      <div class="container page-pad">
+        <div class="page-head">
+          <div><h2>Lacak Status &amp; Riwayat Akuntabilitas Surat</h2><p>Pantau posisi berkas Anda secara real-time beserta catatan waktu petugas desa.</p></div>
+        </div>
+        <div class="card search-card">
+          <form id="track-form" class="track-search-row">
+            <input type="text" id="track-query-input" placeholder="Masukkan Kode Tracking (mis. SB-20261205-A1B2) atau NIK 16 digit" required />
+            <button type="submit" class="btn btn-primary">Lacak Permohonan</button>
+          </form>
+          <div class="demo-chips">
+            <span>Contoh cepat:</span>
+            <button type="button" class="chip" data-track-sample="SB-20261205-A1B2">SB-20261205-A1B2 (Selesai)</button>
+            <button type="button" class="chip" data-track-sample="SB-20261208-E5F6">SB-20261208-E5F6 (Menunggu TTD)</button>
+            <button type="button" class="chip" data-track-sample="SB-20261208-J9K0">SB-20261208-J9K0 (Baru Diajukan)</button>
+            <button type="button" class="chip" data-track-sample="SB-20261207-L1M2">SB-20261207-L1M2 (Ditolak)</button>
+          </div>
+        </div>
+        <div id="track-results-area"></div>
+      </div>
+    </section>
+
+    <!-- VERIFIKASI QR -->
+    <section id="view-verifikasi" class="view">
+      <div class="container page-pad">
+        <div class="page-head">
+          <div><h2>Verifikasi Keaslian e-Surat Desa Sei Beluru</h2><p>Pastikan surat keterangan benar-benar diterbitkan resmi oleh Kepala Desa Sei Beluru.</p></div>
+        </div>
+        <div class="card search-card">
+          <form id="verify-form" class="track-search-row">
+            <input type="text" id="verify-token-input" placeholder="Masukkan Token Verifikasi (VRF-SB-...) atau Nomor Surat (503/001/SB/XII/2026)" required />
+            <button type="submit" class="btn btn-primary">Verifikasi Dokumen</button>
+          </form>
+          <div class="demo-chips">
+            <span>Contoh dokumen resmi:</span>
+            <button type="button" class="chip" data-verify-sample="VRF-SB-8F29A10C4E">VRF-SB-8F29A10C4E</button>
+            <button type="button" class="chip" data-verify-sample="401/002/SB/XII/2026">401/002/SB/XII/2026</button>
+          </div>
+        </div>
+        <div id="verify-result-area"></div>
+      </div>
+    </section>
+
+    <!-- PORTAL WARGA -->
+    <section id="view-warga" class="view">
+      <div class="container page-pad">
+        <div class="page-head">
+          <div><h2>Portal Surat Saya</h2><p id="warga-welcome-sub">Riwayat permohonan surat Anda.</p></div>
+          <button class="btn btn-primary" data-goto="layanan">+ Ajukan Surat Baru</button>
+        </div>
+        <div id="warga-requests-list"></div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD PERANGKAT DESA -->
+    <section id="view-admin" class="view">
+      <div class="container page-pad">
+        <div class="admin-header">
+          <div>
+            <h2>Dashboard Pelayanan Administrasi Desa</h2>
+            <p id="admin-role-subtitle">Panel Kendali Operator, Kepala Desa &amp; Admin</p>
+          </div>
+          <div class="admin-header-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv">Export Rekap CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-reset-demo">Reset Data Demo</button>
+          </div>
+        </div>
+        <div class="admin-tabs" id="admin-tabs">
+          <button class="tab-btn active" data-admin-tab="overview">Ringkasan &amp; Statistik</button>
+          <button class="tab-btn" data-admin-tab="requests">Antrean Permohonan <span class="tab-badge" id="badge-pending-count">0</span></button>
+          <button class="tab-btn" data-admin-tab="residents">Data Penduduk</button>
+          <button class="tab-btn" data-admin-tab="types">Jenis Surat &amp; SLA</button>
+          <button class="tab-btn" data-admin-tab="announcements">Pengumuman</button>
+          <button class="tab-btn" data-admin-tab="audit">Log Audit</button>
+          <button class="tab-btn hidden" id="tab-btn-settings" data-admin-tab="settings">Pengaturan Desa</button>
+        </div>
+        <div id="admin-tab-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container footer-inner">
+      <div>
+        <strong>e-Surat Desa Sei Beluru (Edisi Web Murni)</strong>
+        <p class="muted">Sistem Informasi Layanan Administrasi Cepat dan Akuntabel • Kecamatan Meranti, Kabupaten Asahan, Sumatera Utara</p>
+      </div>
+      <div class="footer-meta">
+        <span>Portal: <strong>esurat.desasiebluru.id</strong> • Program PKM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL PANDUAN -->
+  <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>Panduan Mudah Menggunakan e-Surat Desa Sei Beluru</h3>
+        <button class="modal-close" data-close-modal="modal-help">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-grid">
+          <div class="help-card">
+            <span class="badge badge-info">Untuk Warga</span>
+            <h4>1. Ajukan Surat</h4>
+            <ol>
+              <li>Buka <strong>Ajukan Surat</strong>, pilih jenis surat yang dibutuhkan.</li>
+              <li>Masukkan <strong>NIK + Tanggal Lahir</strong> lalu klik <strong>Cek NIK</strong> (atau klik tombol demo).</li>
+              <li>Isi keperluan lalu klik <strong>Kirim Permohonan e-Surat</strong> dan salin Kode Tracking.</li>
+            </ol>
+          </div>
+          <div class="help-card">
+            <span class="badge badge-success">Lacak &amp; Cetak</span>
+            <h4>2. Pantau &amp; Verifikasi</h4>
+            <ol>
+              <li>Buka <strong>Lacak Status</strong> dan masukkan Kode Tracking / NIK.</li>
+              <li>Saat status <strong>Selesai / Terbit</strong>, klik <strong>Cetak / Simpan PDF Surat</strong>.</li>
+              <li>Cek keaslian surat pada menu <strong>Verifikasi QR</strong>.</li>
+            </ol>
+          </div>
+          <div class="help-card">
+            <span class="badge badge-warning">Perangkat Desa</span>
+            <h4>3. Operator &amp; Kepala Desa</h4>
+            <ol>
+              <li>Klik <strong>Masuk / Login</strong> dan pilih akun demo <em>Operator</em> atau <em>Kepala Desa</em>.</li>
+              <li><strong>Operator:</strong> verifikasi berkas lalu teruskan ke Kepala Desa.</li>
+              <li><strong>Kepala Desa:</strong> klik <strong>Tandatangani Digital (TTE) &amp; Terbitkan Surat</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN -->
+  <div id="modal-auth" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Masuk ke e-Surat Desa</h3>
+        <button class="modal-close" data-close-modal="modal-auth">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username (Perangkat) atau NIK (Warga)</label>
+            <input type="text" id="login-username" required placeholder="operator / kades / admin / 1209..." />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Kata Sandi</label>
+            <input type="password" id="login-password" required placeholder="Masukkan kata sandi" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+          <div class="demo-accounts-box">
+            <div class="demo-accounts-title">Klik 1x Akun Demo PKM:</div>
+            <div class="demo-account-grid">
+              <button type="button" class="demo-fill-btn" data-u="operator" data-p="operator123">Operator Desa</button>
+              <button type="button" class="demo-fill-btn" data-u="kades" data-p="kades123">Kepala Desa</button>
+              <button type="button" class="demo-fill-btn" data-u="admin" data-p="admin123">Admin Sistem</button>
+              <button type="button" class="demo-fill-btn" data-u="1209061504900001" data-p="warga123">Warga (Budi)</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL -->
+  <div id="modal-detail" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="detail-modal-title">Detail</h3>
+        <button class="modal-close" data-close-modal="modal-detail">&times;</button>
+      </div>
+      <div class="modal-body" id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PRINT A4 -->
+  <div id="modal-print" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-xl">
+      <div class="modal-header no-print">
+        <h3>Pratinjau &amp; Cetak Surat Resmi (A4)</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-trigger-print">Cetak / Simpan PDF</button>
+          <button class="modal-close" data-close-modal="modal-print">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body print-preview-bg">
+        <div id="print-sheet-container" class="a4-sheet"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/barcodeQr.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
